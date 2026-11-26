@@ -1,6 +1,6 @@
 #include <iostream>
 // maybe making our own fstream could be a
-// fun project 
+// fun project
 #include <fstream>
 #include <vector>
 #include <string>
@@ -35,6 +35,11 @@ bool isint(string s) {
 }
 
 int main(int argc, char *argv[]) {
+    //cout << sizeof(argv) / sizeof(argv[0]) << "\n";
+    if (argc == 1) {
+        cout << "Usage: eed <file>\n";
+        return 0;
+    }
     vector<string> docbuf;
     int r = 0;
 
@@ -45,9 +50,10 @@ int main(int argc, char *argv[]) {
             string input;
             string output;
             while (getline(cin,input)) {
-            	if (input == ".")
+            	if (input == ".") {
+                    //cout << "\a";
             	    break;
-            	else {
+                } else {
             	    output += input;
             	}
             }
@@ -90,12 +96,12 @@ int main(int argc, char *argv[]) {
     };
 
     ifstream in(argv[argc-1]);
-    
+
     if (!in.is_open()) {
         cerr << "no";
         return 1;
     }
-    
+
     string line;
     while (getline(in, line)) {
         docbuf.push_back(line);
@@ -127,6 +133,6 @@ int main(int argc, char *argv[]) {
             cout << output << endl;
         }
     }
-    
+
     return 0;
 }
